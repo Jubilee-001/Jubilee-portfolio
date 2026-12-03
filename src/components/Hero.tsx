@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Github, Linkedin } from "lucide-react";
 import { PROFILE, SOCIAL_LINKS } from "../data/portfolioData";
@@ -17,10 +17,20 @@ function XLogoIcon({ className }: { className?: string }) {
 }
 
 export function Hero() {
-  const constraintsRef = useRef<HTMLDivElement>(null);
-  const [isDragging, setIsDragging] = useState(false);
+  const [canDrag, setCanDrag] = useState(false);
   const [imageError, setImageError] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    const dragMediaQuery = window.matchMedia(
+      "(min-width: 1024px) and (pointer: fine)",
+    );
+    const updateCanDrag = () => setCanDrag(dragMediaQuery.matches);
+
+    updateCanDrag();
+    dragMediaQuery.addEventListener("change", updateCanDrag);
+    return () => dragMediaQuery.removeEventListener("change", updateCanDrag);
+  }, []);
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -32,7 +42,7 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center overflow-hidden bg-[#0d1116] pt-24 pb-16"
+      className="relative min-h-[100dvh] lg:min-h-screen flex items-center overflow-x-clip bg-[#0d1116] pt-24 pb-10 md:pt-28 lg:pb-8"
     >
       {/* Subtle 40px architectural grid overlay */}
       <div
@@ -44,13 +54,13 @@ export function Hero() {
         className="absolute inset-0 bg-[radial-gradient(circle_at_75%_40%,rgba(37,99,235,0.12),transparent_50%)] pointer-events-none"
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-2 items-center gap-12 lg:gap-8">
         {/* Left Column: Typographic Hierarchy & CTAs */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="relative z-20 lg:col-span-7 flex flex-col items-start min-w-0"
+          className="relative z-20 lg:col-span-1 flex flex-col items-start min-w-0"
         >
           <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] text-[#60A5FA] mb-5">
             SOFTWARE DEVELOPER
@@ -120,106 +130,105 @@ export function Hero() {
         </motion.div>
 
         {/* Right Column: Interactive Physics ID Card */}
-        <div
-          ref={constraintsRef}
-          className="relative z-10 lg:col-span-5 pt-12 lg:pt-0 flex flex-col items-center justify-center min-h-[460px] sm:min-h-[520px] lg:min-h-[560px] min-w-0 w-full"
-        >
+        <div className="relative z-10 lg:col-span-1 pt-8 lg:pt-0 flex flex-col items-center justify-center min-w-0 w-full">
           <motion.div
-            drag
-            dragConstraints={constraintsRef}
-            dragElastic={0.2}
-            dragTransition={{ bounceStiffness: 600, bounceDamping: 20 }}
-            onDragStart={() => setIsDragging(true)}
-            onDragEnd={() => setIsDragging(false)}
+            drag={canDrag}
+            dragSnapToOrigin={true}
+            dragConstraints={{ top: -24, bottom: 24, left: -24, right: 24 }}
+            dragElastic={0.15}
+            dragTransition={{ bounceStiffness: 500, bounceDamping: 25 }}
             whileDrag={{ scale: 1.03, rotateZ: 0 }}
-            animate={
-              isDragging || prefersReducedMotion
-                ? undefined
-                : {
-                    y: [0, -14, 0],
-                    rotateZ: [-1, 1, -1],
-                  }
-            }
-            transition={{
-              duration: 5.5,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            style={{ touchAction: "none" }}
-            className="relative select-none cursor-grab active:cursor-grabbing"
+            className={`relative select-none ${
+              canDrag ? "cursor-grab active:cursor-grabbing" : ""
+            }`}
           >
-            {/* Lanyard Strip extending upwards (short fade-out on mobile, full strip on desktop) */}
             <div
               aria-hidden="true"
-              className="absolute -top-14 lg:-top-64 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none"
+              className="absolute bottom-full left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none"
             >
-              <div className="w-10 h-11 lg:h-60 bg-gradient-to-b from-transparent via-[#1b2029]/80 to-[#232934] border-x border-white/10 shadow-inner flex justify-center">
+              <div className="w-10 h-10 lg:h-16 bg-gradient-to-b from-transparent via-[#1b2029]/80 to-[#232934] border-x border-white/10 shadow-inner flex justify-center">
                 <div className="w-px h-full bg-white/10" />
               </div>
-              <div className="w-12 h-5 rounded-md bg-gradient-to-b from-zinc-600 to-zinc-800 border border-white/20 shadow-md -mt-1 flex items-center justify-center">
+              <div className="hidden lg:flex w-12 h-5 rounded-md bg-gradient-to-b from-zinc-600 to-zinc-800 border border-white/20 shadow-md -mt-1 items-center justify-center">
                 <div className="w-6 h-1 rounded-full bg-zinc-950/80" />
               </div>
             </div>
 
-            {/* Physical ID Badge Body */}
-            <div className="relative w-[min(280px,calc(100vw-3rem))] sm:w-[316px] rounded-[28px] bg-[#14181f] border border-white/15 p-3 shadow-[0_32px_64px_rgba(0,0,0,0.65)]">
-              <div className="flex justify-center pt-1 pb-3">
-                <div className="w-14 h-2.5 rounded-full bg-[#0d1116] border border-white/15" />
-              </div>
+            <motion.div
+              animate={
+                prefersReducedMotion
+                  ? undefined
+                  : { y: [0, -10, 0], rotateZ: [-0.8, 0.8, -0.8] }
+              }
+              transition={{
+                duration: 5.5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className="relative"
+            >
+              {/* Physical ID Badge Body */}
+              <div className="relative w-[min(280px,calc(100vw-3rem))] sm:w-[316px] rounded-[28px] bg-[#14181f] border border-white/15 p-3 shadow-[0_32px_64px_rgba(0,0,0,0.65)]">
+                <div className="flex justify-center pt-1 pb-3">
+                  <div className="w-14 h-2.5 rounded-full bg-[#0d1116] border border-white/15" />
+                </div>
 
-              {/* Inner Portrait Frame */}
-              <div className="relative rounded-[20px] overflow-hidden aspect-[3/4] bg-[#0d1116] border border-white/10">
-                {PROFILE.portraitUrl && !imageError ? (
-                  <img
-                    src={PROFILE.portraitUrl}
-                    alt={`${PROFILE.fullName}, ${PROFILE.role}`}
-                    referrerPolicy="no-referrer"
-                    draggable={false}
-                    onError={() => setImageError(true)}
-                    className="w-full h-full object-cover object-top"
-                  />
-                ) : (
-                  <div
-                    className="w-full h-full bg-grid-pattern flex flex-col items-center justify-center p-6 text-center"
-                    style={{
-                      backgroundImage:
-                        "radial-gradient(circle at 50% 45%, rgba(37, 99, 235, 0.12), transparent 65%)",
-                    }}
-                  >
-                    <div className="w-24 h-24 rounded-full border border-[#2563EB]/50 bg-[#0d1116]/85 flex items-center justify-center mb-4 shadow-[0_0_24px_rgba(37,99,235,0.12)]">
-                      <span className="font-display text-3xl font-bold tracking-tight text-[#60A5FA]">
-                        AJ
-                      </span>
+                {/* Inner Portrait Frame */}
+                <div className="relative rounded-[20px] overflow-hidden aspect-[3/4] bg-[#0d1116] border border-white/10">
+                  {PROFILE.portraitUrl && !imageError ? (
+                    <img
+                      src={PROFILE.portraitUrl}
+                      alt={`${PROFILE.fullName}, ${PROFILE.role}`}
+                      referrerPolicy="no-referrer"
+                      draggable={false}
+                      onError={() => setImageError(true)}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  ) : (
+                    <div
+                      className="w-full h-full bg-grid-pattern flex flex-col items-center justify-center p-6 text-center"
+                      style={{
+                        backgroundImage:
+                          "radial-gradient(circle at 50% 45%, rgba(37, 99, 235, 0.12), transparent 65%)",
+                      }}
+                    >
+                      <div className="w-24 h-24 rounded-full border border-[#2563EB]/50 bg-[#0d1116]/85 flex items-center justify-center mb-4 shadow-[0_0_24px_rgba(37,99,235,0.12)]">
+                        <span className="font-display text-3xl font-bold tracking-tight text-[#60A5FA]">
+                          AJ
+                        </span>
+                      </div>
+                      <p className="font-mono text-[11px] uppercase tracking-widest text-gray-500">
+                        Portrait Slot
+                      </p>
                     </div>
-                    <p className="font-mono text-[11px] uppercase tracking-widest text-gray-500">
-                      Portrait Slot
-                    </p>
-                  </div>
-                )}
+                  )}
 
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0d1116] via-[#0d1116]/75 via-30% to-transparent pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0d1116] via-[#0d1116]/75 via-30% to-transparent pointer-events-none" />
 
-                <div className="absolute bottom-0 left-0 right-0 p-5 flex items-end justify-between">
-                  <div>
-                    <p className="font-display text-2xl font-bold tracking-tight text-white leading-none">
-                      {PROFILE.shortName}
-                      <span className="text-[#2563EB]">.</span>
-                    </p>
-                    <p className="text-xs sm:text-sm text-gray-300 font-medium mt-1.5">
-                      {PROFILE.role}
-                    </p>
+                  <div className="absolute bottom-0 left-0 right-0 p-5 flex items-end justify-between">
+                    <div>
+                      <p className="font-display text-2xl font-bold tracking-tight text-white leading-none">
+                        {PROFILE.shortName}
+                        <span className="text-[#2563EB]">.</span>
+                      </p>
+                      <p className="text-xs sm:text-sm text-gray-300 font-medium mt-1.5">
+                        {PROFILE.role}
+                      </p>
+                    </div>
+                    <span className="font-mono text-[11px] text-[#60A5FA] tracking-widest uppercase tabular-nums">
+                      <span className="text-[#2563EB]">.</span>Available
+                    </span>
                   </div>
-                  <span className="font-mono text-[11px] text-[#60A5FA] tracking-widest uppercase tabular-nums">
-                    <span className="text-[#2563EB]">.</span>Available
-                  </span>
                 </div>
               </div>
-            </div>
+            </motion.div>
           </motion.div>
 
-          <p className="mt-6 text-xs uppercase tracking-[0.2em] text-gray-500 select-none">
-            Drag &amp; release badge
-          </p>
+          {canDrag && (
+            <p className="mt-6 text-xs uppercase tracking-[0.2em] text-gray-500 select-none">
+              Drag &amp; release badge
+            </p>
+          )}
         </div>
       </div>
     </section>
