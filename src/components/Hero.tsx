@@ -1,9 +1,9 @@
-import {useRef, useState} from 'react';
-import {motion, useReducedMotion} from 'motion/react';
-import {ArrowUpRight, Github, Linkedin} from 'lucide-react';
-import {PROFILE, SOCIAL_LINKS} from '../data/portfolioData';
+import { useRef, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { ArrowUpRight, Github, Linkedin } from "lucide-react";
+import { PROFILE, SOCIAL_LINKS } from "../data/portfolioData";
 
-function XLogoIcon({className}: {className?: string}) {
+function XLogoIcon({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -25,7 +25,7 @@ export function Hero() {
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({behavior: 'smooth'});
+      el.scrollIntoView({ behavior: "smooth" });
     }
   };
 
@@ -35,7 +35,10 @@ export function Hero() {
       className="relative min-h-screen flex items-center overflow-hidden bg-[#0d1116] pt-24 pb-16"
     >
       {/* Subtle 40px architectural grid overlay */}
-      <div aria-hidden="true" className="absolute inset-0 bg-grid-pattern pointer-events-none" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-grid-pattern pointer-events-none"
+      />
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-[radial-gradient(circle_at_75%_40%,rgba(37,99,235,0.12),transparent_50%)] pointer-events-none"
@@ -44,9 +47,9 @@ export function Hero() {
       <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
         {/* Left Column: Typographic Hierarchy & CTAs */}
         <motion.div
-          initial={{opacity: 0, y: 24}}
-          animate={{opacity: 1, y: 0}}
-          transition={{duration: 0.65, ease: [0.16, 1, 0.3, 1]}}
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
           className="relative z-20 lg:col-span-7 flex flex-col items-start min-w-0"
         >
           <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] text-[#60A5FA] mb-5">
@@ -63,8 +66,9 @@ export function Hero() {
           </h1>
 
           <p className="text-base sm:text-lg text-gray-400 leading-relaxed max-w-lg">
-            I&apos;m Jubilee, a software developer who turns ideas into responsive, scalable
-            products, from polished front ends to AI-powered backends.
+            I&apos;m Jubilee, a software developer who turns ideas into
+            responsive, scalable products, from polished front ends to
+            AI-powered backends.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -72,7 +76,7 @@ export function Hero() {
               href="#projects"
               onClick={(e) => {
                 e.preventDefault();
-                scrollToSection('projects');
+                scrollToSection("projects");
               }}
               className="group inline-flex items-center gap-3 px-5 py-2.5 text-sm sm:px-7 sm:py-3.5 sm:text-base rounded-full bg-[#3B82F6] hover:bg-[#2563EB] text-white font-semibold transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
             >
@@ -86,7 +90,7 @@ export function Hero() {
               href="#contact"
               onClick={(e) => {
                 e.preventDefault();
-                scrollToSection('contact');
+                scrollToSection("contact");
               }}
               className="inline-flex items-center gap-3 px-5 py-2.5 text-sm sm:px-7 sm:py-3.5 sm:text-base rounded-full bg-[#14181f] border border-white/15 text-white font-semibold hover:border-[#3B82F6] hover:text-[#60A5FA] transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
             >
@@ -104,9 +108,11 @@ export function Hero() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-sm font-medium text-gray-400 hover:text-[#60A5FA] transition-colors py-1"
               >
-                {social.label === 'GitHub' && <Github className="w-4 h-4" />}
-                {social.label === 'LinkedIn' && <Linkedin className="w-4 h-4" />}
-                {social.label === 'X' && <XLogoIcon className="w-3.5 h-3.5" />}
+                {social.label === "GitHub" && <Github className="w-4 h-4" />}
+                {social.label === "LinkedIn" && (
+                  <Linkedin className="w-4 h-4" />
+                )}
+                {social.label === "X" && <XLogoIcon className="w-3.5 h-3.5" />}
                 <span>{social.label}</span>
               </a>
             ))}
@@ -122,10 +128,10 @@ export function Hero() {
             drag
             dragConstraints={constraintsRef}
             dragElastic={0.2}
-            dragTransition={{bounceStiffness: 600, bounceDamping: 20}}
+            dragTransition={{ bounceStiffness: 600, bounceDamping: 20 }}
             onDragStart={() => setIsDragging(true)}
             onDragEnd={() => setIsDragging(false)}
-            whileDrag={{scale: 1.03, rotateZ: 0}}
+            whileDrag={{ scale: 1.03, rotateZ: 0 }}
             animate={
               isDragging || prefersReducedMotion
                 ? undefined
@@ -137,9 +143,9 @@ export function Hero() {
             transition={{
               duration: 5.5,
               repeat: Infinity,
-              ease: 'easeInOut',
+              ease: "easeInOut",
             }}
-            style={{touchAction: 'none'}}
+            style={{ touchAction: "none" }}
             className="relative select-none cursor-grab active:cursor-grabbing"
           >
             {/* Lanyard Strip extending upwards (short fade-out on mobile, full strip on desktop) */}
@@ -177,7 +183,7 @@ export function Hero() {
                     className="w-full h-full bg-grid-pattern flex flex-col items-center justify-center p-6 text-center"
                     style={{
                       backgroundImage:
-                        'radial-gradient(circle at 50% 45%, rgba(37, 99, 235, 0.12), transparent 65%)',
+                        "radial-gradient(circle at 50% 45%, rgba(37, 99, 235, 0.12), transparent 65%)",
                     }}
                   >
                     <div className="w-24 h-24 rounded-full border border-[#2563EB]/50 bg-[#0d1116]/85 flex items-center justify-center mb-4 shadow-[0_0_24px_rgba(37,99,235,0.12)]">
@@ -204,7 +210,7 @@ export function Hero() {
                     </p>
                   </div>
                   <span className="font-mono text-[11px] text-[#60A5FA] tracking-widest uppercase tabular-nums">
-                    2025
+                    <span className="text-[#2563EB]">.</span>Available
                   </span>
                 </div>
               </div>
