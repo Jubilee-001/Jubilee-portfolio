@@ -37,7 +37,7 @@ export function ResumePage() {
 
           <div className="flex flex-col sm:flex-row gap-3">
             <a
-              href={RESUME_PDF}
+              href="/download-resume"
               download="Anikpeh_Jubilee_CV.pdf"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-[#2563EB] px-5 py-3 text-sm font-semibold text-white hover:bg-[#3B82F6] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
             >
